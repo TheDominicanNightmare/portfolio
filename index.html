@@ -2,35 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carlos Martinez Cabrera</title>
-<meta name="description" content="Carlos Martinez Cabrera - Computer Science student at NC State and software engineer.">
+<meta name="claude:search" content="Personal portfolio website of Carlos Martinez Cabrera, a computer science student and software engineer. Visitors read about his work, projects, research and leadership, try a small final-exam grade calculator, and find contact links. It looks like a road trip poster: blue ridgelines, a highway and green overhead road signs that act as navigation, with a night version.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Software engineer and NC State computer science senior. I build real-time voice, web and mobile apps. Graduating May 2027.">
+<meta property="og:title" content="Carlos Martinez Cabrera, software engineer">
+<meta property="og:description" content="NC State computer science senior building real-time voice, web and mobile apps. Graduating May 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carlos.software">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23006b4d'/%3E%3Cpath d='M16 6v17M9 17l7 8 7-8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
-  :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --accent:#3fb950; }
-  * { box-sizing:border-box; margin:0; }
-  body { min-height:100vh; display:grid; place-items:center; padding:2rem;
-         background:var(--bg); color:var(--fg);
-         font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  main { max-width:640px; width:100%; }
-  .prompt { color:var(--accent); margin-bottom:1.5rem; }
-  h1 { font-size:clamp(2rem, 6vw, 3.2rem); line-height:1.1; margin-bottom:1rem; }
-  p { color:var(--muted); line-height:1.6; margin-bottom:2rem; }
-  nav { display:flex; gap:1.25rem; flex-wrap:wrap; }
-  a { color:var(--fg); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px; }
-  a:hover { color:var(--accent); }
-  .cursor { display:inline-block; width:.6ch; background:var(--accent); animation:blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:0; } }
+/* Type: Overpass, a descendant of Highway Gothic. Colour: guide-sign green, ridge blues, road-paint yellow. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e2029);--ink:light-dark(#12262f,#eaf3f5);--soft:light-dark(#48606b,#a9c0c9);--rule:light-dark(#c9d8de,#2b4552);
+--sign:light-dark(#006b4d,#00573f);--paint:#ffc629;--link:light-dark(#006b4d,#6fd3b0);--field:light-dark(#dcf0f7,#16303d);
+--sky1:light-dark(#7cc7e8,#0b1a33);--sky2:light-dark(#e3f4f8,#31557f);--orb:light-dark(#fff6cf,#f3efd8);
+--r1:light-dark(#a9d0e0,#2b4c73);--r2:light-dark(#7bb0c9,#223f61);--r3:light-dark(#4b89a8,#19324e);--r4:light-dark(#2d6a6a,#122a3a);
+--land:light-dark(#3f8a55,#12332f);--tree:light-dark(#1f5f43,#0a2323);--road:light-dark(#46525a,#1b262d);--steel:light-dark(#8b9aa2,#5b6c76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px)}h3{font-size:24px}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,input:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.band{padding:clamp(52px,8vw,104px) max(20px,calc((100% - 1120px)/2))}
+.tech{color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main>
-  <div class="prompt">~/carlos.software $ whoami<span class="cursor">&nbsp;</span></div>
-  <h1>Carlos Martinez Cabrera</h1>
-  <p>Computer Science student at NC State and software engineer. Full portfolio coming soon.</p>
-  <nav>
-    <a href="https://github.com/TheDominicanNightmare">GitHub</a>
-    <a href="https://www.linkedin.com/in/carlos-martinez-cabrera/">LinkedIn</a>
+<body id="top">
+
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(100svh,880px);display:flex;flex-direction:column;background:linear-gradient(var(--sky1),var(--sky2) 72%)}
+.hero>svg{position:absolute;z-index:-1;inset:auto 0 0;width:100%;height:max(400px,62%)}
+.intro{padding:clamp(28px,6vh,64px) max(20px,calc((100% - 1120px)/2)) 32px}
+.intro h1{font-size:clamp(38px,7vw,76px);line-height:1;letter-spacing:-.02em}
+.intro p{max-width:35em;margin-top:18px;font-size:clamp(17px,1.9vw,20px);line-height:1.5}
+.gantry{position:relative;width:min(860px,calc(100% - 32px));margin:auto auto 0;padding:0 clamp(12px,3vw,32px) clamp(170px,27vh,250px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
+.gantry::before{content:"";position:absolute;z-index:-1;inset:22px 0 clamp(60px,9vh,90px);border:solid var(--steel);border-width:12px 10px 0;border-radius:4px 4px 0 0}
+.gantry a{background:var(--sign);color:#fff;border-radius:10px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #fff;padding:16px 8px 12px;text-align:center;text-decoration:none;font-weight:600;font-size:clamp(16px,2.8vw,27px);line-height:1.15}
+.gantry a:hover{background:light-dark(#00805c,#006b4d);box-shadow:inset 0 0 0 4px light-dark(#00805c,#006b4d),inset 0 0 0 6px #fff}
+.gantry svg{display:block;width:clamp(18px,3vw,28px);margin:8px auto 0}
+.car{transform:translate(812px,452px)}@media(max-width:600px){.car{transform:translate(770px,476px) scale(.78)}}
+.lamp{fill:light-dark(transparent,#ff3b2e73)}
+</style>
+<header class="hero">
+  <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1010" cy="120" r="52" fill="var(--orb)"/>
+    <path fill="var(--r1)" d="M0 220C120 150 210 190 330 160S560 90 700 150s230 40 350-10 260 0 390 40v440H0z"/>
+    <path fill="var(--r2)" d="M0 270c110-60 240-20 350-50s190-60 320 0 240 40 380-20 260 10 390 30v390H0z"/>
+    <path fill="var(--r3)" d="M0 300c150-50 260 10 400-10s200-20 320 14 260 0 400-30 220 10 320 0v346H0z"/>
+    <path fill="var(--r4)" d="M0 330c200-40 330 0 480-4s170-14 240-12 170 14 300 8 260-40 420-6v304H0z"/>
+    <path fill="var(--land)" d="M0 380c220-50 480-56 720-56s500 6 720 56v240H0z"/>
+    <path fill="var(--road)" d="M708 322h24l620 298H88z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" d="M706 326 134 620M734 326l572 294"/>
+    <g fill="var(--paint)"><path d="m719 336h2l1 10h-4zM717 356h6l2 18h-10zM713 390h14l3 32h-20zM708 446h24l6 54h-36zM700 534h40l9 86h-58z"/></g>
+    <g id="trees" fill="var(--tree)"></g>
+    <!-- the car, seen from behind -->
+    <g class="car">
+      <ellipse cx="78" cy="122" rx="88" ry="10" opacity=".35"/>
+      <rect x="10" y="92" width="26" height="32" rx="6" fill="#10181c"/><rect x="120" y="92" width="26" height="32" rx="6" fill="#10181c"/>
+      <path fill="#b8252b" d="M30 8q48-10 96 0l18 42q8 6 8 16v38q0 6-6 6H10q-6 0-6-6V66q0-10 8-16z"/>
+      <path fill="#8d171d" d="M4 80h148v24q0 6-6 6H10q-6 0-6-6z"/>
+      <path fill="#cfe6ee" d="M37 15q41-7 82 0l13 32H24z"/><path fill="#9fc3d1" d="m90 12 29 3 13 32h-22z"/>
+      <path d="M8 58h20v18H6zM128 58h20l2 18h-22z" fill="#ff6a4d"/>
+      <g class="lamp"><circle cx="17" cy="67" r="20"/><circle cx="139" cy="67" r="20"/></g>
+      <rect x="54" y="82" width="48" height="17" rx="2" fill="#fff"/><path fill="none" stroke="#e98a8d" stroke-width="2" d="M32 10q46-8 92 0"/>
+    </g>
+  </svg>
+  <div class="intro">
+    <h1>Carlos Martinez Cabrera</h1>
+    <p>I’m a software engineer finishing my computer science degree at NC State. At Labcorp, I built a real-time AI assistant that about 200 contact center agents used. I graduate in May 2027 and I’m looking for a full-time team.</p>
+  </div>
+  <nav class="gantry" aria-label="Sections">
+    <a href="#work">Work<svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 1v20M4 12l10 11 10-11" fill="none" stroke="#fff" stroke-width="5"/></svg></a>
+    <a href="#projects">Projects<svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 1v20M4 12l10 11 10-11" fill="none" stroke="#fff" stroke-width="5"/></svg></a>
+    <a href="#contact">Contact<svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 1v20M4 12l10 11 10-11" fill="none" stroke="#fff" stroke-width="5"/></svg></a>
   </nav>
+</header>
+
+<main>
+<style>
+.work{background:var(--sign);color:#fff}
+.work a{color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:end}
+.lead p{margin-top:18px;max-width:36em}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.figs b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800;color:var(--paint)}
+.figs span{display:block;margin-top:8px;line-height:1.35}
+.pipe{list-style:none;padding:0;margin:clamp(36px,5vw,60px) 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.pipe::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:6px dashed var(--paint)}
+.pipe li{position:relative;padding:38px 16px 0 0;font-size:15px;line-height:1.4}
+.pipe li::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--sign);box-shadow:0 0 0 3px #fff}
+.pipe b{display:block;font-size:19px}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,6vw,80px);border-top:2px solid rgba(255,255,255,.4);padding-top:32px}
+.also p{margin-top:8px}
+@media(max-width:760px){.lead,.also{grid-template-columns:minmax(0,1fr)}
+.pipe{grid-template-columns:minmax(0,1fr);gap:22px}.pipe::before{left:9px;right:auto;top:6px;bottom:30px;border-top:0;border-left:6px dashed var(--paint)}.pipe li{padding:0 0 0 42px}}
+</style>
+<section class="band work" id="work">
+  <div class="lead">
+    <div>
+      <h2>A voice assistant that kept up with live calls</h2>
+      <p>Contact center agents at Labcorp help patients in real time, so an assistant that lagged would have been useless to them. I built one as a chain of streaming services and tuned it until the reply arrived in under a second.</p>
+      <p>Software engineering intern, Durham, NC. June 2026 to present.</p>
+    </div>
+    <div class="figs">
+      <div><b>&lt;800</b><span>milliseconds to respond during a call</span></div>
+      <div><b>~200</b><span>agents used it</span></div>
+    </div>
+  </div>
+  <ol class="pipe">
+    <li><b>Live call</b>A patient speaks with an agent</li>
+    <li><b>LiveKit, WebRTC</b>Carry the audio in real time</li>
+    <li><b>Deepgram</b>Turns speech into text</li>
+    <li><b>ElevenLabs</b>Turns the reply into speech</li>
+    <li><b>Agent</b>Gets help while still on the line</li>
+  </ol>
+  <div class="also">
+    <div><h3>Also at Labcorp</h3><p>I built a pipeline that validates and delivers agents’ workload files automatically, and dashboards that turn raw contact center data into numbers the team checks day to day.</p></div>
+    <div><h3>Before that, CodaKid</h3><p>From January to August 2026 I taught Lua, Java and Python online to more than 30 kids, with exercises and debugging workshops I designed myself.</p></div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;margin-top:clamp(36px,5vw,60px)}
+.feat h3{font-size:clamp(26px,3.4vw,34px)}.feat p{margin-top:12px;max-width:34em}
+.panel{background:var(--field);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.panel label{display:grid;grid-template-columns:1fr auto;margin-bottom:14px;font-weight:600}
+.panel input{grid-column:1/-1;width:100%;height:34px;accent-color:var(--link);margin:0}
+.panel output{font-variant-numeric:tabular-nums}
+#need{display:block;font-size:clamp(48px,7vw,68px);font-weight:800;line-height:1}
+#say{margin-top:6px}
+.stops{list-style:none;padding:0}
+.stops li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);line-height:1.35}
+.stops b{display:block;font-size:18px}.stops i{font-style:normal;font-weight:800;background:var(--paint);color:#12262f;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;padding-top:3px}
+.rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,80px);margin-top:clamp(48px,7vw,84px)}
+.rest article{border-top:2px solid var(--ink);padding-top:18px}.rest p{margin-top:10px}
+@media(max-width:760px){.feat,.rest{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:2}}
+</style>
+<section class="band" id="projects">
+  <h2>Things I’ve built</h2>
+
+  <article class="feat">
+    <div>
+      <h3>GradeGuard</h3>
+      <p>A grade tracker for college students that answers the question everyone asks in week twelve: can I still save this class? It stores your courses and grades, then works out recovery scenarios.</p>
+      <p>I built the whole thing and run it in production, including sign-in and password reset emails.</p>
+      <p class="tech">React, Node.js, Express, PostgreSQL</p>
+      <p><a href="https://gradeguard.xyz">Visit gradeguard.xyz</a></p>
+    </div>
+    <div class="panel">
+      <p style="margin:0 0 18px;font-weight:800;font-size:20px;line-height:1.2">Try the idea: what do you need on the final?</p>
+      <label for="cur">Grade so far <output id="curO" for="cur">78%</output><input type="range" id="cur" min="0" max="100" value="78"></label>
+      <label for="wt">Final is worth <output id="wtO" for="wt">30%</output><input type="range" id="wt" min="5" max="60" step="5" value="30"></label>
+      <label for="goal">Grade you want <output id="goalO" for="goal">80%</output><input type="range" id="goal" min="50" max="100" value="80"></label>
+      <div aria-live="polite"><span id="need">84.7%</span><p id="say">Doable. That’s your number for the final.</p></div>
+    </div>
+  </article>
+
+  <article class="feat flip">
+    <div class="panel">
+      <ol class="stops">
+        <li><span><b>Parkway overlook at sunset</b>Worth the detour</span><i>9.4</i></li>
+        <li><span><b>Diner off the interstate</b>Go for the pie</span><i>8.7</i></li>
+        <li><span><b>Beach boardwalk</b>Better in the morning</span><i>8.1</i></li>
+      </ol>
+      <p class="tech">Sample stops, to show how ranking works</p>
+    </div>
+    <div>
+      <h3>Waypoint</h3>
+      <p>The app I’m building now. You log the places you stop, on a road trip or just around town, and rank them against each other until you have a list you’d actually hand to a friend.</p>
+      <p>It’s in early development and running on my own phone.</p>
+      <p class="tech">React Native, Expo, Supabase</p>
+    </div>
+  </article>
+
+  <div class="rest">
+    <article><h3>Chat Buddy Detect</h3><p>A Discord-style chat that challenges students to tell a human classmate from an AI, and shows how easily AI can sound like a person. I presented it as a solo poster at STARS Equinox in Albuquerque in September 2026.</p><p class="tech">React, TypeScript, Tailwind CSS, Supabase, built with Lovable</p><p><a href="https://chat-buddy-detect.lovable.app">Open Chat Buddy Detect</a></p></article>
+    <article><h3>WolfDash</h3><p>A team course project that checks ride-share driver logs against compliance rules and reports violations and driver performance. Choosing a skip list for lookups took our main algorithm from O(n²) to O(n log n).</p><p class="tech">Java, JUnit</p></article>
+    <article><h3>Systems programming in C</h3><p>An HTTP/1.0 client, an RPC server, a threaded matchmaking monitor and a parser that reads FAT12 disk images, all written and debugged on remote Linux servers.</p><p class="tech">C, POSIX threads, GDB, Linux</p></article>
+    <article><h3>WolfHire</h3><p>A desktop event planner for creating, removing and filtering events by time, with file import and export and 90% test coverage.</p><p class="tech">Java, Swing, JUnit</p></article>
+  </div>
+</section>
+
+<style>
+.people{background:var(--field)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,80px)}
+.cols p{margin-top:16px;max-width:36em}
+.facts{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);margin-top:28px}
+.facts dt,.facts dd{padding:16px 0;border-top:1px solid var(--rule)}.facts dt{font-weight:800;padding-right:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.facts dd{border:0;padding-top:0}.facts dt{padding-bottom:2px}}
+</style>
+<section class="band people">
+  <div class="cols">
+    <div><h2>Research: From Hint to Habit</h2><p>When a beginner’s code breaks, a good hint teaches them to debug the next one alone. As an undergraduate researcher at NC State, mentored by Dr. Tiffany Barnes, I study whether Chain-of-Thought and Tree-of-Thoughts prompting can help AI give intro students that kind of hint.</p><p>I presented the poster at NC State in April 2026.</p></div>
+    <div><h2>President, STARS Computing Corps</h2><p>I restarted NC State’s chapter and lead it today. We’ve recruited new officers, held our first general meeting in October 2026, and kept the door open to every major.</p><p>I also founded CASA (Caring Adolescents Serving and Assisting) and have refurbished computers as a volunteer at the Kramden Institute.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Background</h2>
+  <dl class="facts">
+    <dt>Education</dt><dd>B.S. in Computer Science, NC State University, expected May 2027</dd>
+    <dt>Honors</dt><dd>Dean’s List, Chevron Scholar, Hispanic Scholarship Fund Scholar</dd>
+    <dt>Languages I code in</dt><dd>Java, C, Python, JavaScript, TypeScript, SQL, ARM64 assembly, C++, Lua, R</dd>
+    <dt>Tools</dt><dd>React, React Native, Node.js, Express, PostgreSQL, Supabase, Git, Linux, GDB, JUnit</dd>
+    <dt>Languages I speak</dt><dd>English and Spanish, both fluently</dd>
+  </dl>
+</section>
 </main>
+
+<style>
+.end{background:light-dark(#2b363d,#0a151b);color:#fff;position:relative}
+.end::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--paint) 0 64px,transparent 64px 112px)}
+.end a{color:#fff}
+.end .mail{display:inline-block;margin:22px 0 26px;font-size:clamp(23px,5.4vw,50px);font-weight:800;line-height:1.1;text-decoration-color:var(--paint);text-decoration-thickness:4px;text-underline-offset:8px}
+.end p{max-width:36em;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}.links a{padding:10px 0}
+</style>
+<footer class="band end" id="contact">
+  <h2>Hiring for 2027? Let’s talk.</h2>
+  <p>I’m interested in full-time software engineering and engineering leadership program roles starting after May 2027, and I’m open to relocating.</p>
+  <a class="mail" href="mailto:cnmarti8@ncsu.edu">cnmarti8@ncsu.edu</a>
+  <div class="links"><a href="https://www.linkedin.com/in/carlos-martinez-cabrera/">LinkedIn</a><a href="https://github.com/TheDominicanNightmare">GitHub</a><a href="#top">Back to top</a></div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Pines on both sides of the road: x, base y, height
+  const pines = [[20,520,190],[95,480,140],[160,450,105],[250,424,80],[330,400,62],[405,384,46],[470,370,34],[530,358,24],
+                 [1420,520,195],[1345,480,145],[1275,450,108],[1190,424,78],[1110,402,60],[1035,384,44],[970,370,32],[910,358,23]];
+  $('trees').innerHTML = pines.map(([x, y, h]) => {
+    const w = h * .24;
+    return `<path d="M${x} ${y - h}l${w * .6} ${h * .36}h${-w * .25}l${w * .5} ${h * .3}h${-w * .25}l${w * .5} ${h * .28}h${-w * 2.2}l${w * .5} ${-h * .28}h${-w * .25}l${w * .5} ${-h * .3}h${-w * .25}z"/>`;
+  }).join('');
+
+  // What do you need on the final?
+  const work = () => {
+    const cur = +$('cur').value, wt = +$('wt').value, goal = +$('goal').value;
+    $('curO').textContent = cur + '%';
+    $('wtO').textContent = wt + '%';
+    $('goalO').textContent = goal + '%';
+    const need = (goal - cur * (1 - wt / 100)) / (wt / 100);
+    $('need').textContent = need <= 0 ? '0%' : need.toFixed(1) + '%';
+    $('say').textContent =
+      need <= 0 ? 'Already locked in. Go to sleep.' :
+      need > 100 ? 'Not without extra credit. Try a lower target.' :
+      need > 90 ? 'Possible, but clear your weekend.' :
+      'Doable. That’s your number for the final.';
+  };
+  for (const id of ['cur', 'wt', 'goal']) $(id).addEventListener('input', work);
+  work();
+}
+</script>
 </body>
 </html>
